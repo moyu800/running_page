@@ -90,7 +90,10 @@ export const ChinaMap = memo(function ChinaMap({
   const provinceCount = useMemo(() => {
     const map = new Map<string, number>();
     for (const a of activities) {
-      const p = extractProvince(a.location_country || a.name);
+      // Some Garmin CN records only contain a district in location_country
+      // (e.g. 东城区). Include the activity name as a fallback so the
+      // municipality is still counted on the footprint map.
+      const p = extractProvince(a.location_country) ?? extractProvince(a.name);
       if (p) map.set(p, (map.get(p) ?? 0) + 1);
     }
     return map;

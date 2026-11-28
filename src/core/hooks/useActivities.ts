@@ -100,6 +100,24 @@ export function extractProvince(loc: string | null): string | null {
   // geocoding is disabled. Fall back to city names already present in the
   // activity title so the footprint map still works without network lookups.
   const cityProvince: [string, string][] = [
+    // Garmin CN may return a district-only location (for example “东城区”)
+    // instead of the municipality name. Treat Beijing districts as Beijing.
+    ['东城区', '北京市'],
+    ['西城区', '北京市'],
+    ['朝阳区', '北京市'],
+    ['海淀区', '北京市'],
+    ['丰台区', '北京市'],
+    ['石景山区', '北京市'],
+    ['门头沟区', '北京市'],
+    ['房山区', '北京市'],
+    ['通州区', '北京市'],
+    ['顺义区', '北京市'],
+    ['昌平区', '北京市'],
+    ['大兴区', '北京市'],
+    ['怀柔区', '北京市'],
+    ['平谷区', '北京市'],
+    ['密云区', '北京市'],
+    ['延庆区', '北京市'],
     ['金华', '浙江省'],
     ['杭州', '浙江省'],
     ['嘉兴', '浙江省'],
