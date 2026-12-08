@@ -118,6 +118,7 @@ export function extractProvince(loc: string | null): string | null {
     ['平谷区', '北京市'],
     ['密云区', '北京市'],
     ['延庆区', '北京市'],
+    ['东城', '北京市'],
     // Shanghai activities can likewise be returned as district-only names.
     ['黄浦区', '上海市'],
     ['徐汇区', '上海市'],
@@ -135,6 +136,8 @@ export function extractProvince(loc: string | null): string | null {
     ['青浦区', '上海市'],
     ['奉贤区', '上海市'],
     ['崇明区', '上海市'],
+    ['黄浦', '上海市'],
+    ['浦东', '上海市'],
     ['金华', '浙江省'],
     ['杭州', '浙江省'],
     ['嘉兴', '浙江省'],
