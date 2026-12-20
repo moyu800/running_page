@@ -1,0 +1,22 @@
+<gpx xmlns:ns3="http://www.garmin.com/xmlschemas/TrackPointExtension/v1" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ns2="http://www.garmin.com/xmlschemas/GpxExtensions/v3" creator="Garmin Connect" version="1.1" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/11.xsd">
+  <extensions>
+<distance>8702.76</distance>
+<average_hr>132.0</average_hr>
+<average_speed>2.9609999656677246</average_speed>
+<start_time>2026-12-19T08:14:34+00:00</start_time>
+<end_time>2026-12-19T09:03:33.562000+00:00</end_time>
+<moving_time>2799.294</moving_time>
+<elapsed_time>2939.562</elapsed_time>
+</extensions>
+<metadata>
+    <link href="connect.garmin.com">
+      <text>Garmin Connect</text>
+    </link>
+    <time>2026-12-19T08:14:34.000Z</time>
+  </metadata>
+  <trk>
+    <name>轻松跑45分 加速跑</name>
+    <type>indoor_running</type>
+    <trkseg/>
+  </trk>
+</gpx>
