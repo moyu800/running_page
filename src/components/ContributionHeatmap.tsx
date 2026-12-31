@@ -268,7 +268,9 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
         )
         .map((a) => toDisplayType(a.type))
     );
-    return (['Run', 'Training'] as const).filter((t) => types.has(t));
+    return (['Run', 'Ride', 'Hike', 'Training'] as const).filter((t) =>
+      types.has(t)
+    );
   }, [activities, selectedYear, isAll]);
 
   // Gym: monthly session breakdown
@@ -601,7 +603,7 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
                         disabled={!day.activities.length}
                         aria-label={titleText}
                         key={day.date}
-                        className="heatmap-day h-3 w-3 shrink-0 rounded-sm transition-colors hover:ring-1 hover:ring-[var(--color-muted)]"
+                        className="heatmap-day relative h-3 w-3 shrink-0 rounded-sm transition-colors hover:ring-1 hover:ring-[var(--color-muted)]"
                         style={{ backgroundColor: bgColor }}
                         title={titleText}
                         onClick={() => {
@@ -609,7 +611,13 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
                           if (day.activities.length === 1)
                             onSelectActivity?.(day.activities[0]);
                         }}
-                      />
+                      >
+                        {day.activities.length > 1 && (
+                          <span className="absolute inset-0 flex items-center justify-center text-[8px] leading-none font-semibold text-[var(--color-text)]">
+                            {day.activities.length}
+                          </span>
+                        )}
+                      </button>
                     );
                   })}
                 </div>
@@ -617,6 +625,31 @@ export const ContributionHeatmap = memo(function ContributionHeatmap({
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Compact light-theme summary and sport legend */}
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-muted)]">
+        <div className="flex flex-wrap items-center gap-3">
+          {presentDisplayTypes.map((type) => (
+            <span key={type} className="flex items-center gap-1">
+              <span
+                className="h-2.5 w-2.5 rounded-sm"
+                style={{ backgroundColor: TYPE_PALETTES[type][2] }}
+              />
+              {typeLabel(type, locale)}
+            </span>
+          ))}
+        </div>
+        <div className="font-medium text-[var(--color-text)]">
+          {(() => {
+            const stats =
+              selectedYear === 'all' ? allStats : yearData[0]?.stats;
+            if (!stats) return null;
+            return locale === 'zh'
+              ? `${stats.count} 次 · ${formatDistance(stats.distance)} · ${Math.round(stats.time / 3600)} 小时`
+              : `${stats.count} sessions · ${formatDistance(stats.distance)} · ${Math.round(stats.time / 3600)}h`;
+          })()}
+        </div>
       </div>
 
       {exportMessage && (
